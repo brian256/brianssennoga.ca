@@ -1,0 +1,98 @@
+---
+title: "Offline Is Not a Workaround. It Is Sovereignty."
+description: "Google has picked a Ugandan startup that builds AI for cheap phones with no signal. Read properly, Crane AI Labs is not a feel-good Africa-tech story. It is a governance argument about where the AI infrastructure layer gets built, and who answers for it."
+date: 2026-11-30
+draft: false
+tags: ["AI Policy", "Governance", "Policy"]
+---
+
+On 11 November, Google named the [first cohort of its Africa Applied AI Lab](https://blog.google/intl/en-africa/company-news/outreach-and-initiatives/applied-ai-lab-cohort-2026/): ten startups, chosen from thousands of applications across more than 45 countries, given early model access, mentorship from Google engineers and researchers, and a demo day in Accra in December. Nigeria sent three. Kenya, Senegal and several pan-African firms filled most of the rest.
+
+One name on the list deserves more than a congratulatory repost. Crane AI Labs, from Kampala, builds offline, on-device AI for health workers and schools, designed to run on the inexpensive phones people actually own.
+
+Most coverage will file this under "Africa gets access to AI." That framing is wrong, and the error matters for policy. My argument is simple: **offline-first, on-device AI is a sovereignty play, not a workaround.** The real question for Africa was never whether we could reach AI. It is whether the infrastructure layer gets built in Kampala or in a data centre in Oregon. And the global AI governance conversation, written in English for cloud-connected users, barely notices that question exists.
+
+## What Crane actually built
+
+The facts first, because the argument rests on them.
+
+Crane AI Labs was [founded in 2025](https://au-startups.com/startups/crane-ai-labs) by Kato Steven Mubiru (CEO) and Bronson Bakunga (CTO). They have released Luganda and Swahili models; the one Google showcases, [Swahili Gemma 1B](https://deepmind.google/models/gemma/gemmaverse/craneai/), is a fine-tune of Google's Gemma 3 1B. On the FLORES-200 English-to-Swahili translation benchmark, [it scores a BLEU of 27.6 against 29.4 for Gemma 3 27B](https://ollama.com/crane-ai-labs/swahili-gemma-1b). That is 94% of the larger model's score at one twenty-seventh of the parameters. The quantised build that runs on a phone weighs under 800MB.
+
+A caveat, because honesty is cheaper than correction: that 94% is a translation score, measured on one benchmark. It does not mean the small model reasons like a large one. But for the task it was built for, on the device it was built for, it is close enough to change what is economically possible. What it does not show is clinical safety. BLEU rewards matching words, not correct advice, and no public evaluation yet tests these models on the questions a health worker actually asks. That gap is not Crane's alone. It is the strongest case I know for treating local-language evaluation as public infrastructure, which I return to below.
+
+Kato put the economics plainly to Google DeepMind: because the model runs on the device, the cost per inference is close to zero and recurring cloud bills disappear. He argued that this may be the only sustainable model for a free consumer app in Africa.
+
+The team has form beyond one model. They processed Luganda on CINECA's [Leonardo supercomputer](https://www.undp.org/romecentre/press-releases/africas-ai-builders-go-global-seven-partnerships-signed-european-industry-leaders) in Italy, an early African-language run on a European high-performance computing system. They sit in the Compute Ready Track of the G7-endorsed AI Hub for Sustainable Development, run with UNDP, and they are [World Bank Mentor Innovators](https://au-startups.com/startups/crane-ai-labs). Their health tool, EaseHealth, has been demonstrated in Luweero and Kayebwe. Google DeepMind describes their aim as [sovereign, offline-first AI infrastructure for Sub-Saharan Africa](https://deepmind.google/models/gemma/gemmaverse/craneai/).
+
+Note that last word. They did not say "affordable." They said "sovereign."
+
+## "Offline" is a design philosophy, not a constraint
+
+In most Western product meetings, offline mode is the thing you add in version three, for when the user is on a plane. It is a degraded state. Something to tolerate.
+
+I learned the opposite lesson in Liberia, as Last Mile Health's Director of Digital Health, working with the Ministry of Health on the [electronic Community-Based Information System](https://lastmilehealth.org/?p=8857) for the national community health programme. Its roots run back to a vaccine tracker first used in Cestos, Rivercess County. Here, just as much as in Neno, in Malawi, or Adjumani in Uganda, offline was not the edge case. Offline was Tuesday morning or a Friday afternoon. Most Liberian community health workers serve towns hours from the nearest clinic, with little internet, signal or electricity. A health assistant outside Cestos does not wait for a signal to record a child's fever. If the system needs the network to function, the system does not function, and the worker goes back to paper. Every serious design decision we made started from the assumption that the connection would fail.
+
+That experience gives me a different reading of Crane's choice. When the model lives on the phone, three governance properties follow by default, not by policy.
+
+**Data residency stops being a promise and becomes a physical fact.** A health worker's query about a patient never leaves the handset. No cross-border transfer, no foreign server, no terms-of-service clause about "improving our services." Data protection laws across the continent, Uganda's 2019 Act among them, spend pages regulating transfers that an on-device model never makes. You cannot leak what you never send.
+
+**Model accountability becomes local and inspectable.** A cloud model can change overnight; the version a clinic tested in March may not be the one answering in June. An on-device model is a fixed artefact. A ministry, a district health office or a school board can test the exact version deployed in its facilities, certify it, and know it has not drifted. That is the kind of accountability regulators keep asking for and rarely get from API-based systems.
+
+**Community consent becomes meaningful.** Consent to a cloud service is consent to a relationship with a company you will never meet, governed by a jurisdiction you cannot reach. Consent to a tool that runs on your own device, in your own language, with no data flowing out, is consent you can actually understand. That difference is not cosmetic. It decides whether communities trust health technology at all.
+
+The cloud-first model treats these as compliance burdens to be managed. The offline-first model makes them architectural. One is a promise; the other is a wall. Walls hold better.
+
+## Luganda and Swahili are not edge cases
+
+Luganda has [more than 20 million speakers](https://engrxiv.org/preprint/view/5606). Swahili is spoken by many tens of millions across East and Central Africa and is a working language of the African Union. These are not dialects at the margins of the market. They are the first languages of the people most AI governance frameworks claim to protect.
+
+Yet those frameworks are written almost entirely in English, and they quietly assume English-language models. Look at how risk is described in most of them: bias audits, red-teaming, output monitoring. Each assumes the evaluator can read the output and that benchmarks exist for the language in question. For Luganda, that assumption collapses. Who audits a Luganda health chatbot for harmful advice? Against what benchmark? Under which regulator's language capacity?
+
+A framework that cannot evaluate a model in the language of its users is not a neutral framework with a gap. It is a framework that, in practice, exempts those users from protection. In any village meeting I grew up around, that has a plainer name: being left out of the room where the decision was made.
+
+Crane is not alone in closing this. [Sunflower](https://ict.go.ug/media/news/uganda-launches-an-artificial-intelligence-ai-language-model), backed by Uganda's ICT ministry, already covers several Ugandan languages. But the policy lesson is the same: language capacity is governance capacity. If a country cannot build, test and certify models in its own languages, it will regulate whatever someone else ships, in whatever language they chose.
+
+## Where the layer gets built
+
+Here is the sharper version of the thesis. AI is becoming infrastructure, like roads and electricity before it. Infrastructure carries a simple rule: whoever builds the layer sets the terms for everyone who uses it. Pricing, uptime, what gets logged, which languages get support, which requests get refused, and which court hears the complaint.
+
+If African AI runs on cloud inference from data centres in Oregon, Virginia or Dublin, then every one of those terms is set elsewhere. African regulators become customers petitioning a vendor. That is the posture we have held for decades in telecoms and payments, and we know how it ends.
+
+On-device models shift the centre of gravity. The weights live on hardware in the user's pocket. The fine-tuning happens in Kampala. The evaluation can happen in Kampala. The cloud becomes optional at the point of use, needed for training and updates rather than every single query. That is not a full escape from dependency. Swahili Gemma still rests on a Google base model, and the irony of a Google lab showcasing a sovereignty play is not lost on me. Nor is the training: Crane fine-tuned on compute in Italy, not Kampala. Sovereignty here is not purity of origin. A dish learned in someone else's kitchen still becomes yours once you can cook it at home, change the recipe and serve it without asking. What matters is who controls the finished model at the point of use, and who can rebuild it when they choose. In-country compute is the next fight, not a reason to dismiss this one. But building on an open-weight model you can download, modify and run without permission is a fundamentally different relationship from renting answers by the token. One is a borrowed foundation you own the house on. The other is a lease that can be rewritten at any time.
+
+Read the lease, though. Gemma ships under Google's own terms of use, not an open-source licence, and the owner can change the terms for future releases. I spent years advocating for open licensing with FOSSFA and Creative Commons, and the lesson from that work holds here: "you can download it" and "you can keep it" are different promises. Sovereignty on a revocable license is sovereignty on loan.
+
+The honest critic will say: small models are less capable, and Africa deserves the best models, not the cheapest. Fair. But the choice is not frontier-in-the-cloud versus small-on-device. For a community health worker with intermittent signal and a sub-$100 phone, the real choice is small-on-device versus nothing. And capability measured on a benchmark in California is worth less than capability delivered in a clinic in Mubende.
+
+The sceptical minister will say something else: sovereignty is a slogan, and startups get acquired. Also fair. Which is precisely why this is a policy question and not just a founder's ambition. Sovereignty that depends on one company staying independent is fragile. Sovereignty built into public procurement, local evaluation capacity and open-weight standards is durable.
+
+> Which brings me to the question every finance ministry will ask first: if nothing passes through a server, what do we tax? Let me answer on behalf of the founders building this across Sub-Saharan Africa. Tax the company, not the conversation. Offline AI does not hide value; it moves it. Today, every query an African clinic sends to a foreign cloud is a bill paid abroad and taxed abroad. Build the model in Kampala, Kigali or Lagos, and that value becomes local salaries on PAYE, corporate income tax, VAT on paid tiers, and licensing fees from ministries and NGOs that stay in the country. So my plea to governments is simple. Do not reach for a per-download levy or a digital-services tax built for foreign platforms and aim it at your own builders. Give them the runway to become taxpayers worth having. The revenue comes when the companies survive; it never comes from the ones you taxed before they could.
+
+## This is not only an African problem
+
+I write this from Edmonton, and the same tension is playing out around me.
+
+Alberta wants to be an AI data centre hub; the province has set a [target of $100 billion in data centre investment over five years](https://www.cbc.ca/1.7573165). Yet the grid cannot carry the ambition. The system operator capped new large-load connections at [1,200 megawatts](https://www.alberta.ca/datacentres/numbers), now fully allocated, while requests on the connection list reached roughly 19,565 megawatts. That is more than one and a half times the province's [record peak demand of about 12,800 megawatts](https://www.alberta.ca/datacentres/grid). The June 2026 Data Centre Regulation now pushes large projects to bring their own generation.
+
+Strip away the megawatts and the question is familiar. Who hosts the infrastructure, who bears its costs, and whose interests come first when supply runs short? Alberta's answer, at least on the grid, is that homes come before data centres. That is a sovereignty decision, made by a public operator, about a concentrated infrastructure layer.
+
+Kampala and Edmonton are answering the same question from opposite ends. Alberta is trying to govern concentration. Crane is designing around it. Both reveal that where AI computation physically happens is a political choice with consequences for residents, not a neutral engineering detail.
+
+## What governance frameworks should do
+
+If offline-first is a sovereignty strategy, frameworks for low-connectivity, multilingual, resource-constrained settings should stop treating it as a second-class deployment. Four practical shifts would help.
+
+1. **Recognize on-device deployment as a lower-risk data posture.** Where no personal data leaves the device, transfer and processing obligations should scale down accordingly. Regulation should reward architectures that protect by design, not burden them with paperwork written for cloud services. This also eases a perennial bind. Governments tell local vendors to keep data in-country, then offer no in-country hosting that could meet the rule. A sub-$100 phone does not solve that infrastructure gap. It changes the field: millions of handsets become the place where data lives and is processed. That is infrastructure a ministry can set standards for today, while the data centres are still being built. The relief must be earned, not claimed. Any vendor can call its app "on-device", so certification should include a test that the app sends no personal data off the handset, such as a network-traffic audit. Lighter rules then become a standard a ministry enforces, not a loophole it hopes nobody uses.
+2. **Certify versions, not vendors.** Health and education ministries should test and approve specific model versions for specific uses, the way medicines are approved by formulation. On-device models make this feasible. And it outlasts the companies: vendors come and go, through acquisition or failure, but a certified version that meets the standard stays usable. Others can build on it, acquire it, or carry it forward. Public trust then attaches to the work, not to whoever happens to own it this year.
+3. **Fund evaluation in local languages as public infrastructure.** Benchmarks for Luganda, Swahili, Runyankole and others should be treated like national statistics: built and held publicly, available to every regulator and every builder.
+4. **Write procurement rules that favor open weights and local fine-tuning.** Governments are the largest buyers of health and education technology on the continent. Their purchasing power is the fastest sovereignty lever they hold. Buy models whose licences cannot be withdrawn, not just weights that happen to be downloadable today.
+
+None of this requires a new continental treaty in Addis Ababa. It requires ministries to recognize what Crane AI Labs has already shown: an inexpensive phone can carry a capable model, in a language its owner speaks, with no data leaving the device.
+
+## The question that matters
+
+Google's cohort announcement will be read as Africa catching up. I read it differently. A team in Kampala looked at the constraints everyone else treats as deficits — weak connectivity, cheap hardware, languages the big models ignore — and built from them a model of AI that is more private, more accountable and more locally governed than the cloud default.
+
+That is not a workaround.
+
+It is a design choice with a political spine. The question for policymakers in Kampala, Nairobi, Accra and, yes, Edmonton, is whether our frameworks will recognize it — or keep writing rules for a world where every answer comes from a data centre somewhere else.
